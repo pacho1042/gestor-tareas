@@ -1,111 +1,613 @@
+/* =========================================================
+   VARIABLES (tema y tamaños)
+   ========================================================= */
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+  /* Colores */
+  --bg: #e6ebf2;
+  --surface: #e6ebf2;
+  --text: #2d3748;
+  --text-muted: #7b8aa0;
+  --primary: #1d6fe0;
+  --danger: #d64550;
+  --line: rgba(163, 177, 198, 0.35);
+  --shadow-light: #ffffff;
+  --shadow-dark: #c3cad6;
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+  /* Sombras */
+  --raised: 8px 8px 16px var(--shadow-dark), -8px -8px 16px var(--shadow-light);
+  --raised-sm: 4px 4px 8px var(--shadow-dark), -4px -4px 8px var(--shadow-light);
+  --inset: inset 4px 4px 8px var(--shadow-dark), inset -4px -4px 8px var(--shadow-light);
+  --inset-sm: inset 3px 3px 6px var(--shadow-dark), inset -3px -3px 6px var(--shadow-light);
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  /* Formas */
+  --radius-lg: 24px;
+  --radius-md: 14px;
 
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+  /* Tipografía */
+  --font: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --fs-base: 15px;
+  --fs-title: 1.5rem;
+
+  /* Espaciado y layout (valores para móvil) */
+  --page-pad: 1rem;
+  --panel-pad: 1.25rem;
+  --gap: 1rem;
+  --container: 1100px;
+  --circle-lg: 90px;
+  --circle-md: 60px;
 }
 
-@media (prefers-color-scheme: dark) {
+/* Tablet */
+@media (min-width: 768px) {
   :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
+    --fs-base: 16px;
+    --fs-title: 1.75rem;
+    --page-pad: 1.5rem;
+    --panel-pad: 1.75rem;
+    --gap: 1.5rem;
+    --circle-lg: 140px;
+    --circle-md: 90px;
   }
 }
 
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
+/* Escritorio */
+@media (min-width: 1024px) {
+  :root {
+    --fs-title: 2rem;
+    --page-pad: 2rem;
+    --panel-pad: 2rem;
+    --gap: 2rem;
+    --circle-lg: 180px;
+    --circle-md: 110px;
+  }
+}
+
+/* =========================================================
+   BASE
+   ========================================================= */
+*,
+*::before,
+*::after {
   box-sizing: border-box;
+}
+
+html {
+  color-scheme: light;
 }
 
 body {
   margin: 0;
+  font-family: var(--font);
+  font-size: var(--fs-base);
+  line-height: 1.5;
+  background: var(--bg);
+  color: var(--text);
+}
+
+#root {
+  min-height: 100vh;
 }
 
 h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
-}
-
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
+h2,
 p {
   margin: 0;
 }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
+h1 {
+  font-size: var(--fs-title);
+  font-weight: 800;
 }
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+h2 {
+  font-size: 1.2rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+}
+
+a {
+  color: var(--primary);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* =========================================================
+   COMPONENTES BASE: panel, botones, formularios
+   ========================================================= */
+.panel {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--raised);
+  padding: var(--panel-pad);
+}
+
+.btn {
+  font: inherit;
+  font-weight: 700;
+  color: var(--text);
+  background: var(--surface);
+  border: 0;
+  border-radius: var(--radius-md);
+  padding: 0.75rem 1.25rem;
+  min-height: 44px;
+  cursor: pointer;
+  box-shadow: var(--raised-sm);
+  transition: box-shadow 0.15s ease, color 0.15s ease;
+}
+
+.btn:hover:not(:disabled) {
+  color: var(--primary);
+}
+
+.btn:active:not(:disabled) {
+  box-shadow: var(--inset);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  color: var(--primary);
+}
+
+.btn-danger {
+  color: var(--danger);
+}
+
+.btn-danger:hover:not(:disabled) {
+  color: var(--danger);
+}
+
+.btn-small {
+  padding: 0.4rem 0.9rem;
+  min-height: 36px;
+  font-size: 0.85rem;
+}
+
+.btn-google {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+}
+
+.btn:focus-visible,
+.field input:focus-visible,
+.field textarea:focus-visible,
+input[type='checkbox']:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  text-align: left;
+}
+
+.form > .btn {
+  width: 100%;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.form-actions .btn {
+  flex: 1 1 140px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.field label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  padding-left: 0.25rem;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 0;
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1rem;
+  box-shadow: var(--inset);
+}
+
+.field textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: var(--text-muted);
+  opacity: 0.8;
+}
+
+.error {
+  color: var(--danger);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: left;
+}
+
+.message {
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+/* =========================================================
+   LOGIN / REGISTRO
+   ========================================================= */
+.auth-page {
+  position: relative;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: var(--page-pad);
+  overflow: hidden;
+}
+
+.auth-page::before,
+.auth-page::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: var(--raised);
+  pointer-events: none;
+}
+
+.auth-page::before {
+  width: var(--circle-lg);
+  height: var(--circle-lg);
+  top: 8%;
+  left: 6%;
+}
+
+.auth-page::after {
+  width: var(--circle-md);
+  height: var(--circle-md);
+  bottom: 8%;
+  right: 8%;
+}
+
+.auth-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  text-align: center;
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--raised);
+  padding: 2rem 1.5rem;
+}
+
+.auth-card > .btn {
+  width: 100%;
+}
+
+.auth-icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto;
+  display: grid;
+  place-items: center;
+  font-size: 1.6rem;
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: var(--raised-sm);
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.auth-footer {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+@media (min-width: 768px) {
+  .auth-card {
+    padding: 2.5rem 2.25rem;
+  }
+}
+
+/* =========================================================
+   PÁGINA DE TAREAS
+   ========================================================= */
+.app-shell {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: var(--page-pad);
+  display: grid;
+  gap: var(--gap);
+}
+
+.app-header {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.user-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.user-email {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.tasks-layout {
+  display: grid;
+  gap: var(--gap);
+}
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.stat {
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  box-shadow: var(--raised-sm);
+}
+
+.stat-button {
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text);
+  background: var(--surface);
+  border: 0;
+  min-height: 36px;
+  cursor: pointer;
+  transition: box-shadow 0.15s ease, color 0.15s ease;
+}
+
+.stat-button:hover {
+  color: var(--primary);
+}
+
+.stat-button.active {
+  color: var(--primary);
+  box-shadow: var(--inset-sm);
+}
+
+.stat-button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+.email-box {
+  margin-top: 1.5rem;
+}
+
+/* ---------- Tabla: en móvil cada fila es una tarjeta ---------- */
+.table-wrapper {
+  overflow-x: auto;
+}
+
+.tasks-table,
+.tasks-table tbody,
+.tasks-table tr,
+.tasks-table td {
+  display: block;
+}
+
+.tasks-table {
+  width: 100%;
+}
+
+/* El encabezado se oculta visualmente pero sigue disponible para lectores de pantalla */
+.tasks-table thead {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.tasks-table tr {
+  background: var(--surface);
+  border-radius: var(--radius-md);
+  box-shadow: var(--raised-sm);
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.tasks-table td {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.4rem 0;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.tasks-table td::before {
+  content: attr(data-label);
+  flex-shrink: 0;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-align: left;
+}
+
+.tasks-table td.edit-cell {
+  display: block;
+  text-align: left;
+}
+
+.tasks-table td.edit-cell::before {
+  content: none;
+}
+
+.row-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.tasks-table tr.completed .cell-text {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+/* Checkbox neumórfico */
+.tasks-table input[type='checkbox'] {
+  appearance: none;
+  -webkit-appearance: none;
+  display: grid;
+  place-content: center;
+  width: 26px;
+  height: 26px;
+  margin: 0;
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: var(--inset-sm);
+  cursor: pointer;
+}
+
+.tasks-table input[type='checkbox']::after {
+  content: '✓';
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--primary);
+  transform: scale(0);
+  transition: transform 0.12s ease;
+}
+
+.tasks-table input[type='checkbox']:checked::after {
+  transform: scale(1);
+}
+
+/* ---------- Tablet: header en fila y tabla real ---------- */
+@media (min-width: 768px) {
+  .app-header {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .tasks-table {
+    display: table;
+    border-collapse: collapse;
+  }
+
+  .tasks-table thead {
+    position: static;
+    display: table-header-group;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip: auto;
+  }
+
+  .tasks-table tbody {
+    display: table-row-group;
+  }
+
+  .tasks-table tr {
+    display: table-row;
+    background: none;
+    box-shadow: none;
+    padding: 0;
+    margin: 0;
+    border-radius: 0;
+  }
+
+  .tasks-table th {
+    text-align: left;
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    padding: 0 1rem 0.75rem;
+  }
+
+  .tasks-table td,
+  .tasks-table td.edit-cell {
+    display: table-cell;
+    text-align: left;
+    padding: 0.9rem 1rem;
+    vertical-align: middle;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .tasks-table td::before {
+    content: none;
+  }
+}
+
+/* ---------- Escritorio: formulario a la izquierda, lista a la derecha ---------- */
+@media (min-width: 1024px) {
+  .tasks-layout {
+    grid-template-columns: 340px 1fr;
+    align-items: start;
+  }
+
+  .tasks-layout > .panel:first-child {
+    position: sticky;
+    top: var(--page-pad);
+  }
+}
+
+/* Accesibilidad: respeta a quien desactiva animaciones */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
 }
