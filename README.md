@@ -325,7 +325,7 @@ En esta sección se documentan las pruebas realizadas para comprobar el funciona
 **Evidencia:**
 
 > 📷  CAPTURA DEL ENVÍO DESDE EL APLICATIVO.
-![alt text](<prueba email desde el aplicativo.png>)
+![alt text]https://photos.app.goo.gl/tW2h5DZ9cA5oHXNR6
 
 ### 📸 Prueba 2. Recepción del correo electrónico
 
@@ -342,7 +342,7 @@ En esta sección se documentan las pruebas realizadas para comprobar el funciona
 **Evidencia:**
 
 > 📷CAPTURA DEL CORREO RECIBIDO EN LA BANDEJA DE ENTRADA.
-![alt text](pruebaCorreoRecibido.png)
+![alt text]https://photos.app.goo.gl/UupFj7qoK4tGW9fA8
 
 ---
 
